@@ -56,7 +56,7 @@ export default function PasswordField({
 					id={id}
 					name={id}
 					type={show ? "text" : "password"}
-					placeholder='Lorem ipsum'
+					placeholder='Ton mot de passe'
 					autoComplete='new-password'
 					className='field-input py-3 pr-10 pl-3.5 text-[0.9rem] sm:py-3.5 sm:pr-11 sm:pl-4 sm:text-[0.95rem]'
 					data-1p-ignore
@@ -68,13 +68,13 @@ export default function PasswordField({
 					aria-label={
 						show ? "Masquer le mot de passe" : "Afficher le mot de passe"
 					}
-					className='absolute top-1/2 right-[0.35rem] inline-flex h-[2.2rem] w-[2.2rem] -translate-y-1/2 items-center justify-center rounded-lg text-lavender/68 transition-colors hover:bg-lavender/[0.08] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-blue'
+					className='absolute top-1/2 right-[0.35rem] inline-flex h-[2.2rem] w-[2.2rem] -translate-y-1/2 items-center justify-center rounded-xl text-ink-soft transition-colors hover:bg-cream-deep hover:text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral'
 				>
 					{show ? <IconEyeOff /> : <IconEye />}
 				</button>
 			</div>
 			{hint && (
-				<p className='text-[0.8rem] leading-[1.5] text-lavender/44'>{hint}</p>
+				<p className='text-[0.8rem] leading-[1.5] text-ink-soft'>{hint}</p>
 			)}
 		</div>
 	);

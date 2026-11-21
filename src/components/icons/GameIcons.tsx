@@ -35,6 +35,21 @@ export function IconTrophy() {
 	);
 }
 
+export function IconHelp() {
+	return (
+		<svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+			<circle cx="10" cy="10" r="7.25" stroke="currentColor" strokeWidth="1.6" />
+			<path
+				d="M7.9 7.7a2.15 2.15 0 1 1 3.25 1.88c-.65.38-1.15.78-1.15 1.57v.3"
+				stroke="currentColor"
+				strokeWidth="1.6"
+				strokeLinecap="round"
+			/>
+			<circle cx="10" cy="13.9" r="0.9" fill="currentColor" />
+		</svg>
+	);
+}
+
 export function IconClock() {
 	return (
 		<svg width='16' height='16' viewBox='0 0 20 20' fill='none'>

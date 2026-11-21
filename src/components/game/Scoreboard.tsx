@@ -92,32 +92,32 @@ export default function Scoreboard({
 				return (
 					<li
 						key={player.id}
-						className={`relative flex items-center gap-4 rounded-2xl border px-4 py-3 ${
+						className={`relative flex items-center gap-3.5 rounded-2xl border px-3.5 py-3 ${
 							isYou
-								? "border-accent-blue bg-purple/12"
-								: "border-lavender/14 bg-lavender/3"
+								? "border-coral/35 bg-blush/55"
+								: "border-ink/8 bg-cream-deep/45"
 						}`}
 					>
 						<span
 							className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-								RANK_STYLES[rank] ?? "bg-lavender/10 text-lavender/68"
+								RANK_STYLES[rank] ?? "bg-ink/8 text-ink-soft"
 							}`}
 						>
 							{rank}
 						</span>
 
-						<span className='flex min-w-0 flex-1 items-center gap-1.5 truncate text-[0.95rem] font-medium'>
+						<span className='flex min-w-0 flex-1 items-center gap-1.5 truncate text-[0.95rem] font-medium text-ink'>
 							<span className='truncate'>
 								{playerDisplayName(player.pseudo, isYou)}
 							</span>
 							{player.host && (
-								<span className='shrink-0 text-accent-blue'>
+								<span className='shrink-0 text-coral-deep'>
 									<IconCrown />
 								</span>
 							)}
 						</span>
 
-						<span className='shrink-0 text-[1.05rem] font-bold text-accent-blue'>
+						<span className='shrink-0 text-[1.05rem] font-bold text-coral-deep'>
 							{player.score ?? 0} pts
 						</span>
 
@@ -133,7 +133,7 @@ export default function Scoreboard({
 										current === player.id ? null : player.id,
 									)
 								}
-								className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-lavender/50 transition-colors hover:bg-lavender/10 hover:text-lavender'
+								className='flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-ink/6 hover:text-ink'
 							>
 								<IconMore />
 							</button>
@@ -146,7 +146,7 @@ export default function Scoreboard({
 								<div
 									ref={menuRef}
 									role='menu'
-									className='fixed z-[70] flex w-40 flex-col overflow-hidden rounded-xl border border-lavender/14 bg-bg-deep shadow-lg'
+									className='fixed z-[70] flex w-44 flex-col overflow-hidden rounded-xl border border-ink/10 bg-surface shadow-[0_18px_40px_-16px_rgba(43,21,24,0.45)]'
 									style={menuPosition}
 								>
 								<button
@@ -156,7 +156,7 @@ export default function Scoreboard({
 										promotionAction(player.id);
 										setMenuPlayerId(null);
 									}}
-									className='flex items-center gap-2 px-3 py-2.5 text-left text-[0.82rem] text-lavender/85 transition-colors hover:bg-lavender/10'
+									className='flex items-center gap-2 px-3 py-2.5 text-left text-[0.82rem] text-ink transition-colors hover:bg-cream-deep'
 								>
 									<IconCrown />
 									Promouvoir hôte
@@ -168,7 +168,7 @@ export default function Scoreboard({
 										kickAction(player.id);
 										setMenuPlayerId(null);
 									}}
-									className='flex items-center gap-2 px-3 py-2.5 text-left text-[0.82rem] text-red-400 transition-colors hover:bg-red-500/10'
+									className='flex items-center gap-2 px-3 py-2.5 text-left text-[0.82rem] text-danger transition-colors hover:bg-danger/10'
 								>
 									<IconKick />
 									Exclure

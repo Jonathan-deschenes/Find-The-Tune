@@ -6,6 +6,7 @@ import LobbySettingsPanel from "./LobbySettingsPanel";
 import LobbyQuestionBox from "./LobbyQuestionBox";
 import GameStatusBadge from "./GameStatusBadge";
 import PlayerAvatarList from "./PlayerAvatarList";
+import HowToPlay from "../HowToPlay";
 import { DEFAULT_QUESTION } from "../../constants/createGameOptions";
 import { GameStatus } from "../../types";
 import type { gameStateProps, lobbyProps, musicItemsProps, playbackTrackProps } from "../../types";
@@ -49,6 +50,7 @@ export default function GameStage({
 		status === GameStatus.Playing ||
 		status === GameStatus.Paused ||
 		status === GameStatus.Finished;
+	const isWaiting = status === GameStatus.Waiting;
 
 	// Lives here rather than inside the panel: expanding the settings puts the
 	// question box below into its compact form, so the two share the flag and
@@ -59,8 +61,8 @@ export default function GameStage({
 	// scroller in `Game.tsx` handles the overflow. Desktop keeps it, so the three
 	// columns scroll inside a locked viewport instead.
 	return (
-		<main className='relative z-10 flex w-full flex-1 flex-col items-center gap-4 px-4 py-2 sm:px-8 lg:min-h-0 lg:justify-center lg:px-12'>
-			<div className='my-auto flex w-full flex-1 flex-col items-center justify-center gap-6 lg:my-0 lg:grid lg:min-h-0 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch lg:content-stretch'>
+		<main className='relative z-10 flex w-full flex-1 flex-col items-center gap-4 px-3 py-3 sm:px-6 sm:py-4 lg:min-h-0 lg:justify-center lg:px-10'>
+			<div className='my-auto flex w-full flex-1 flex-col items-center justify-center gap-5 lg:my-0 lg:grid lg:min-h-0 lg:grid-cols-[1fr_auto_1fr] lg:items-stretch lg:content-stretch lg:gap-6'>
 				<div className='hidden min-h-0 lg:flex lg:flex-col lg:gap-4'>
 					{canManagePlayers && (
 						<LobbySettingsPanel
@@ -79,14 +81,25 @@ export default function GameStage({
 						players={lobby.player}
 						currentTrack={revealedTrack}
 					/>
+					{isWaiting && (
+						<HowToPlay compact className='w-full max-w-md glass-panel' />
+					)}
 				</div>
 
 				<div className='relative flex w-full max-w-md flex-col shrink-0 gap-y-4 items-center justify-center lg:w-auto lg:max-w-none'>
 					<LobbyHeaderBadges
 						name={lobby.name}
 						code={lobby.generatedCode}
-						isPublic={lobby.public}
+						category={lobby.category}
 					/>
+
+					{/* First-time players get the flow right in the waiting room,
+					    where there is nothing to answer yet. */}
+					{isWaiting && (
+						<div className='w-full max-w-md lg:hidden'>
+							<HowToPlay compact />
+						</div>
+					)}
 
 					{showAnswerBox && (
 						<LobbyQuestionBox
@@ -112,7 +125,7 @@ export default function GameStage({
 							gameState={gameState}
 						/>
 						{showCounter && (
-							<h2 className='h-full pointer-events-none z-20 absolute inset-0 flex items-center justify-center text-2xl text-lavender/85'>
+							<h2 className='h-full pointer-events-none z-20 absolute inset-0 flex items-center justify-center font-display text-3xl font-extrabold text-white drop-shadow-[0_3px_10px_rgba(43,21,24,0.65)]'>
 								{counter}
 							</h2>
 						)}

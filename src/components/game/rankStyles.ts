@@ -1,5 +1,5 @@
 export const RANK_STYLES: Record<number, string> = {
-	1: "bg-linear-to-br from-[#ffd76a] to-[#ff9f1c] text-bg-deep",
-	2: "bg-linear-to-br from-[#e6e6e6] to-[#aeaeae] text-bg-deep",
-	3: "bg-linear-to-br from-[#e3a06a] to-[#a8663a] text-bg-deep",
+	1: "bg-linear-to-br from-sun to-orange text-ink",
+	2: "bg-linear-to-br from-white to-[#d8cec8] text-ink",
+	3: "bg-linear-to-br from-[#f0b083] to-[#b86f43] text-white",
 };

@@ -18,11 +18,11 @@ export default function ToggleField({
 			<div>
 				<label
 					htmlFor={id}
-					className='cursor-pointer text-[0.9rem] font-semibold'
+					className='cursor-pointer text-[0.9rem] font-semibold text-ink'
 				>
 					{label}
 				</label>
-				<p className='mt-0.5 text-[0.8rem] leading-[1.5] text-lavender/44'>
+				<p className='mt-0.5 text-[0.8rem] leading-[1.5] text-ink-soft'>
 					{hint}
 				</p>
 			</div>
@@ -35,7 +35,7 @@ export default function ToggleField({
 					className='peer absolute inset-0 h-full w-full cursor-pointer opacity-0'
 					data-1p-ignore
 				/>
-				<span className='absolute inset-0 rounded-full border border-lavender/14 bg-lavender/14 transition-colors duration-200 peer-checked:border-transparent peer-checked:bg-gradient-to-br peer-checked:from-purple-light peer-checked:to-purple peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent-blue' />
+				<span className='absolute inset-0 rounded-full border border-ink/10 bg-ink/12 transition-colors duration-200 peer-checked:border-transparent peer-checked:bg-linear-to-br peer-checked:from-coral peer-checked:via-orange peer-checked:to-pink peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-coral' />
 				<span className='pointer-events-none absolute top-[3px] left-[3px] h-[18px] w-[18px] rounded-full bg-white transition-transform duration-200 peer-checked:translate-x-5' />
 			</label>
 		</div>

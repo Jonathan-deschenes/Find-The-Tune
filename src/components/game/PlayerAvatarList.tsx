@@ -31,7 +31,7 @@ export default function PlayerAvatarList({
 						rank={rank}
 						hasAnswered={!!player.answer}
 					/>
-					<span className='text-[0.72rem] font-bold text-accent-blue'>
+					<span className='text-[0.72rem] font-bold text-coral-deep'>
 						{player.score ?? 0} pts
 					</span>
 				</li>

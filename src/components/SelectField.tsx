@@ -30,7 +30,7 @@ export default function SelectField({
 			<label htmlFor={id} className='field-label'>
 				{label}{" "}
 				{optional && (
-					<span className='font-normal text-lavender/44'>(optionnel)</span>
+					<span className='font-normal text-ink-soft/65'>(optionnel)</span>
 				)}
 			</label>
 			<div className='relative flex'>
@@ -45,18 +45,18 @@ export default function SelectField({
 						<option
 							key={option.value}
 							value={option.value}
-							className='bg-bg-deep text-white'
+							className='bg-surface text-ink'
 						>
 							{option.label}
 						</option>
 					))}
 				</select>
-				<span className='pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-lavender/68 sm:right-4'>
+				<span className='pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-ink-soft sm:right-4'>
 					<IconChevronDown />
 				</span>
 			</div>
 			{hint && (
-				<p className='text-[0.8rem] leading-[1.5] text-lavender/44'>{hint}</p>
+				<p className='text-[0.8rem] leading-[1.5] text-ink-soft'>{hint}</p>
 			)}
 		</div>
 	);

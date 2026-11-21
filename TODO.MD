@@ -15,4 +15,4 @@
 # Mise a jours futur
 
 [ ] traductions en/fr  
-[ ] changement complet frontend
+[X] changement complet frontend

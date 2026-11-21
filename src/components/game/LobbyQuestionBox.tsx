@@ -90,15 +90,22 @@ export default function LobbyQuestionBox({
 				className={`flex w-full shrink max-w-md flex-col glass-panel ${compact ? "p-4!" : ""} ${className}`}
 			>
 				<span
-					className={`flex items-center text-lavender/80 ${compact ? "mb-3 gap-3" : "mb-4 gap-4"}`}
+					className={`flex items-start text-ink ${compact ? "mb-3 gap-2.5" : "mb-4 gap-3"}`}
 				>
-					<IconChat />
-					<h2
-						id={`${inputId}-label`}
-						className={`font-display font-bold ${compact ? "text-base" : "text-lg"}`}
-					>
-						{question}
-					</h2>
+					<span className='mt-0.5 shrink-0 text-coral-deep'>
+						<IconChat />
+					</span>
+					<span>
+						<h2
+							id={`${inputId}-label`}
+							className={`font-display font-bold ${compact ? "text-base" : "text-lg"}`}
+						>
+							{question}
+						</h2>
+						<p className='mt-0.5 text-[0.75rem] text-ink-soft'>
+							Écoute l'extrait et réponds avant la fin du chrono.
+						</p>
+					</span>
 				</span>
 
 				<form
@@ -115,8 +122,8 @@ export default function LobbyQuestionBox({
 						aria-labelledby={`${inputId}-label`}
 						aria-describedby={locked ? `${inputId}-status` : undefined}
 						maxLength={80}
-						placeholder='Écris ta réponse ici...'
-						className={`field-input px-4 disabled:cursor-not-allowed disabled:border-lavender/14 disabled:opacity-60 ${
+						placeholder='Écris ta réponse ici…'
+						className={`field-input px-4 disabled:cursor-not-allowed disabled:border-ink/10 disabled:opacity-60 ${
 							compact ? "py-2.5 text-sm" : "py-3.5 text-[0.95rem]"
 						}`}
 					/>
@@ -134,7 +141,7 @@ export default function LobbyQuestionBox({
 						id={`${inputId}-status`}
 						role='status'
 						aria-live='polite'
-						className={`text-center text-lavender/60 ${compact ? "text-xs" : "text-sm"} ${locked ? "" : "sr-only"}`}
+						className={`text-center text-ink-soft ${compact ? "text-xs" : "text-sm"} ${locked ? "" : "sr-only"}`}
 					>
 						Ta réponse est verrouillée jusqu'à la prochaine manche.
 					</p>

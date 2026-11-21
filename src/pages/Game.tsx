@@ -112,7 +112,7 @@ export default function Game() {
 		return (
 			<PageBackground>
 				<TopBar />
-				<main className='relative z-10 flex flex-1 items-center justify-center px-6 text-center text-lavender/68'>
+				<main className='relative z-10 flex flex-1 items-center justify-center px-6 text-center text-ink-soft'>
 					Chargement du lobby…
 				</main>
 			</PageBackground>

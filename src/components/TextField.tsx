@@ -16,11 +16,11 @@ export default function TextField({
 		<div className='flex flex-col gap-1.5 sm:gap-2'>
 			<label
 				htmlFor={id}
-				className='text-[0.85rem] font-semibold sm:text-[0.9rem]'
+				className='text-[0.85rem] font-semibold text-ink sm:text-[0.9rem]'
 			>
 				{label}{" "}
 				{optional && (
-					<span className='font-normal text-lavender/44'>(optionnel)</span>
+					<span className='font-normal text-ink-soft/65'>(optionnel)</span>
 				)}
 			</label>
 			<input

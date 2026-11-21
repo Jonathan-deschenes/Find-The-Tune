@@ -1,14 +1,26 @@
 @import "tailwindcss";
 
-@theme {
-	--color-bg-deep: #08060d;
-	--color-purple: #7e14ff;
-	--color-purple-light: #863bff;
-	--color-purple-soft: #aa3bff;
-	--color-accent-blue: #47bfff;
-	--color-lavender: #ede6ff;
+@custom-variant dark (&:where(.dark, .dark *));
 
-	--font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+@theme {
+	--color-cream: #fff8f2;
+	--color-cream-deep: #ffefe4;
+	--color-surface: #ffffff;
+	--color-ink: #2b1518;
+	--color-ink-soft: #7a5a5a;
+	--color-coral: #ff5757;
+	--color-coral-deep: #ff3833;
+	--color-orange: #ff914d;
+	--color-pink: #ff7ab3;
+	--color-sun: #ffde59;
+	--color-blush: #ffe1e1;
+	--color-peach: #ffe8d6;
+	--color-success: #159a63;
+	--color-danger: #d93030;
+	/* Fixed dark surface for the album-art stage; it stays dark in both themes. */
+	--color-stage: #1f0f12;
+
+	--font-display: "Outfit", "Inter", system-ui, sans-serif;
 	--font-body: "Inter", system-ui, sans-serif;
 
 	--animate-float: float 6s ease-in-out infinite;
@@ -19,26 +31,71 @@
 	--animate-podium-rise: podium-rise 0.5s ease-out both;
 }
 
-/* Class strings that were repeated verbatim across 3+ components. Compose
-   them with ordinary utilities for the per-site deltas. */
+:root {
+	color-scheme: light;
+}
+
+/* Theme switch: override the semantic tokens so every token-based utility
+   follows the active theme without per-component dark variants. */
+.dark {
+	color-scheme: dark;
+
+	--color-cream: #141012;
+	--color-cream-deep: #1f1619;
+	--color-surface: #271b1f;
+	--color-ink: #fff7f2;
+	--color-ink-soft: #c9b6b1;
+	--color-coral: #ff5757;
+	--color-coral-deep: #ff8c8c;
+	--color-orange: #ff9d61;
+	--color-pink: #ff8fbf;
+	--color-sun: #ffe27a;
+	--color-blush: #3a2025;
+	--color-peach: #3a2620;
+	--color-success: #4ade9b;
+	--color-danger: #ff7b7b;
+}
+
+/* Repeated surface + form treatments, composed with ordinary utilities for
+   the per-site deltas. */
 
 @utility glass-panel {
-	@apply rounded-3xl border border-lavender/14 bg-lavender/5 p-5 backdrop-blur-lg;
+	@apply rounded-[1.75rem] border border-ink/8 bg-surface/85 p-5 shadow-[0_18px_45px_-24px_rgba(43,21,24,0.24)] backdrop-blur-lg;
 }
 
 @utility field-label {
-	@apply text-[0.9rem] font-semibold;
+	@apply text-[0.9rem] font-semibold text-ink;
 }
 
-/* Surface + focus treatment only. Padding and font size stay per-site: they
-   differ at 4 of the 5 call sites, and overriding a custom utility from the
-   class attribute depends on emitted-CSS order rather than the order written. */
 @utility field-input {
-	@apply w-full rounded-xl border border-lavender/14 bg-bg-deep/55 text-inherit transition-colors duration-200 placeholder:text-lavender/44 hover:border-lavender/28 focus:border-purple-soft focus:bg-purple/[0.08] focus:shadow-[0_0_0_3px_rgba(126,20,255,0.22)] focus:outline-none;
+	@apply w-full rounded-2xl border border-ink/10 bg-surface text-ink transition-colors duration-200 placeholder:text-ink-soft/55 hover:border-coral/45 focus:border-coral focus:bg-surface focus:shadow-[0_0_0_4px_rgba(255,87,87,0.16)] focus:outline-none;
 }
 
 @utility control-shell {
-	@apply rounded-2xl border border-lavender/14 bg-bg-deep/35 px-4 py-3.5;
+	@apply rounded-2xl border border-ink/10 bg-cream-deep/65 px-4 py-3.5;
+}
+
+@utility brand-gradient {
+	background-image: linear-gradient(
+		135deg,
+		#ff3833 0%,
+		#ff914d 38%,
+		#ff7ab3 70%,
+		#ffde59 100%
+	);
+}
+
+@utility brand-text {
+	background-image: linear-gradient(
+		135deg,
+		#ff3833 0%,
+		#ff914d 38%,
+		#ff7ab3 70%,
+		#ffde59 100%
+	);
+	background-clip: text;
+	-webkit-background-clip: text;
+	color: transparent;
 }
 
 /* Visually hide scrollbars without disabling mouse-wheel, trackpad, keyboard,
@@ -55,10 +112,10 @@
 @keyframes pulse-glow {
 	0%,
 	100% {
-		box-shadow: 0 40px 80px -20px rgba(126, 20, 255, 0.5);
+		box-shadow: 0 36px 70px -24px rgba(255, 87, 87, 0.55);
 	}
 	50% {
-		box-shadow: 0 40px 90px -14px rgba(71, 191, 255, 0.65);
+		box-shadow: 0 36px 80px -18px rgba(255, 145, 77, 0.62);
 	}
 }
 
@@ -122,8 +179,11 @@ textarea,
 
 body {
 	font-family: var(--font-body);
-	background: var(--color-bg-deep);
-	color: #f7f4ff;
+	background: var(--color-cream);
+	color: var(--color-ink);
+	transition:
+		background-color 220ms ease,
+		color 220ms ease;
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
 }

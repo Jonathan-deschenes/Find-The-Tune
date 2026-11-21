@@ -11,7 +11,7 @@ export function ModalCloseButton({ onClose }: { onClose: () => void }) {
 			type='button'
 			onClick={onClose}
 			aria-label='Fermer'
-			className='inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-lavender/14 bg-lavender/[0.04] text-lavender/68 transition-colors hover:border-purple-soft hover:bg-purple/[0.14] hover:text-white'
+			className='inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-ink/10 bg-cream/70 text-ink-soft transition-colors hover:border-coral/40 hover:bg-blush hover:text-ink'
 		>
 			<IconClose />
 		</button>
@@ -28,8 +28,8 @@ interface ModalHeaderProps {
 /** Title row + close button. Pair with `ModalBody` for the scrolling content. */
 export function ModalHeader({ id, title, onClose }: ModalHeaderProps) {
 	return (
-		<div className='flex shrink-0 items-center justify-between gap-4 p-6 pb-4'>
-			<h2 id={id} className='font-display text-lg font-bold'>
+		<div className='flex shrink-0 items-center justify-between gap-4 p-5 pb-3 sm:p-6 sm:pb-4'>
+			<h2 id={id} className='font-display text-lg font-bold text-ink sm:text-xl'>
 				{title}
 			</h2>
 			<ModalCloseButton onClose={onClose} />
@@ -39,7 +39,9 @@ export function ModalHeader({ id, title, onClose }: ModalHeaderProps) {
 
 export function ModalBody({ children }: { children: ReactNode }) {
 	return (
-		<div className='min-h-0 flex-1 overflow-y-auto px-6 pb-6'>{children}</div>
+		<div className='min-h-0 flex-1 overflow-y-auto px-5 pb-6 sm:px-6'>
+			{children}
+		</div>
 	);
 }
 
@@ -52,8 +54,8 @@ interface ModalProps {
 }
 
 const sizeClasses: Record<NonNullable<ModalProps["size"]>, string> = {
-	md: "max-w-[560px]",
-	lg: "max-w-[720px]",
+	md: "sm:max-w-[580px]",
+	lg: "sm:max-w-[760px]",
 };
 
 const CLOSE_ANIMATION_MS = 180;
@@ -128,7 +130,7 @@ export default function Modal({
 
 	return createPortal(
 		<div
-			className='fixed inset-0 z-50 flex items-center justify-center bg-bg-deep/70 p-3 backdrop-blur-sm transition-opacity duration-180 ease-out sm:p-4'
+			className='fixed inset-0 z-50 flex items-end justify-center bg-black/55 p-0 backdrop-blur-sm transition-opacity duration-180 ease-out sm:items-center sm:p-4'
 			style={{ opacity: visible ? 1 : 0 }}
 			onClick={(event) => {
 				if (event.target === event.currentTarget) onClose();
@@ -140,12 +142,16 @@ export default function Modal({
 				aria-modal='true'
 				aria-labelledby={labelledBy}
 				tabIndex={-1}
-				className={`flex max-h-[min(720px,90dvh)] w-full ${sizeClasses[size]} flex-col rounded-3xl border border-lavender/14 bg-gradient-to-b from-lavender/[0.06] to-lavender/[0.02] shadow-[0_30px_60px_-20px_rgba(0,0,0,0.6)] backdrop-blur-[18px] transition-all duration-180 ease-out`}
+				className={`flex max-h-[92dvh] w-full ${sizeClasses[size]} flex-col overflow-hidden rounded-t-[2rem] border border-ink/10 bg-linear-to-b from-surface to-cream shadow-[0_30px_70px_-24px_rgba(43,21,24,0.5)] backdrop-blur-[18px] transition-all duration-180 ease-out sm:max-h-[min(740px,90dvh)] sm:rounded-[2rem]`}
 				style={{
 					opacity: visible ? 1 : 0,
-					transform: visible ? "scale(1)" : "scale(0.95)",
+					transform: visible ? "translateY(0) scale(1)" : "translateY(18px) scale(0.98)",
 				}}
 			>
+				<div
+					aria-hidden='true'
+					className='mx-auto mt-2 h-1.5 w-12 shrink-0 rounded-full bg-ink/15 sm:hidden'
+				/>
 				{children}
 			</div>
 		</div>,

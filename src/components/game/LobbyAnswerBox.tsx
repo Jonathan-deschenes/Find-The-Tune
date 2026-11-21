@@ -24,6 +24,14 @@ export default function LobbyAnswerBox({
 	// shown is exactly what they were graded against.
 	const answer = expectedAnswer(currentTrack, questionMode);
 
+	// Reveal order: biggest round score first. `toneIndex` is kept from the
+	// unsorted list so avatars don't change colour when the standings move.
+	const rankedAnswers = players
+		.map((player, toneIndex) => ({ player, toneIndex }))
+		.sort(
+			(a, b) => (b.player.roundPoints ?? 0) - (a.player.roundPoints ?? 0),
+		);
+
 	return (
 		<div
 			className={`flex w-full max-w-md flex-col glass-panel ${compact ? "p-3!" : ""} ${className}`}
@@ -35,10 +43,10 @@ export default function LobbyAnswerBox({
 					<h2 className='shrink-0 font-display text-sm font-bold'>Résultat</h2>
 					{answer && (
 						<p
-							className='min-w-0 flex-1 truncate text-right text-xs text-lavender/68'
+							className='min-w-0 flex-1 truncate text-right text-xs text-ink-soft'
 							title={answer}
 						>
-							Réponse : <span className='text-lavender'>{answer}</span>
+							Réponse : <span className='font-semibold text-ink'>{answer}</span>
 						</p>
 					)}
 				</div>
@@ -48,8 +56,8 @@ export default function LobbyAnswerBox({
 						Résultat de la manche
 					</h2>
 					{answer && (
-						<p className='truncate text-sm text-lavender/68' title={answer}>
-							Réponse : <span className='text-lavender'>{answer}</span>
+						<p className='truncate text-sm text-ink-soft' title={answer}>
+							Réponse : <span className='font-semibold text-ink'>{answer}</span>
 						</p>
 					)}
 				</div>
@@ -58,16 +66,16 @@ export default function LobbyAnswerBox({
 				className={
 					compact
 						? "max-h-[26dvh] space-y-1.5 overflow-y-auto pr-1"
-						: "space-y-4"
+						: "max-h-[44dvh] space-y-3 overflow-y-auto pr-1"
 				}
 			>
-				{players.map((player, index) => (
+				{rankedAnswers.map(({ player, toneIndex }) => (
 					<LobbyPlayerAnswerBox
 						key={player.id}
 						pseudo={player.pseudo}
 						points={player.roundPoints ?? 0}
 						correct={player.roundCorrect ?? false}
-						toneIndex={index}
+						toneIndex={toneIndex}
 						isYou={player.id === currentPlayerId}
 						host={player.host}
 						answer={player.answer}

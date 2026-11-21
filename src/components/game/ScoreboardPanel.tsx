@@ -24,8 +24,10 @@ export default function ScoreboardPanel({
 			className={`flex h-full w-full max-w-sm flex-col glass-panel ${className}`}
 		>
 			<div className='mb-4 flex shrink-0 items-center gap-2'>
-				<IconTrophy />
-				<h2 className='font-display text-lg font-bold'>Classement</h2>
+				<span className='text-coral-deep'>
+					<IconTrophy />
+				</span>
+				<h2 className='font-display text-lg font-bold text-ink'>Classement</h2>
 			</div>
 			<div className='min-h-0 flex-1'>
 				<Scoreboard

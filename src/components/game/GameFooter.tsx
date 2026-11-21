@@ -1,4 +1,4 @@
-import { IconButton, PrimaryButton } from "../Button";
+import { IconButton, SecondaryButton } from "../Button";
 import HostActionButton from "./HostActionButton";
 import YoutubeVolumeControl from "./YoutubeVolumeControl";
 import {
@@ -61,50 +61,60 @@ export default function GameFooter({
 	const gameOver = status === GameStatus.Ended;
 
 	return (
-		<footer className='relative z-10 flex flex-col items-end gap-3 px-4 pt-2 pb-4 sm:px-12 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:gap-4'>
-			<PrimaryButton
-				type='button'
-				className='order-last w-full lg:order-none lg:w-fit lg:justify-self-start'
-				onClick={onLeave}
-			>
-				Quitter la partie
-			</PrimaryButton>
-			<div></div>
-			<div className='w-full lg:w-fit flex flex-wrap items-center justify-center gap-3 lg:justify-self-end'>
+		<footer className='sticky bottom-0 z-30 flex flex-col gap-2 border-t border-ink/8 bg-cream/92 px-3 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:px-6 lg:static lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-3 lg:border-t-0 lg:bg-transparent lg:px-10 lg:pt-2 lg:pb-4 lg:backdrop-blur-none'>
+			<div className='w-full lg:col-start-2 lg:row-start-1 lg:w-auto lg:justify-self-center'>
 				{gameState && isHostPlayer && !gameOver && (
 					<HostActionButton
 						status={gameState.status}
 						isFinalRound={isFinalRound}
 						onClick={hostActionByStatus[gameState.status]}
+						className='w-full lg:w-auto'
 					/>
 				)}
+			</div>
 
-				{roundInFlight && isHostPlayer && (
-					<IconButton
-						label='Passer la musique'
-						icon={<IconSkip />}
-						onClick={onSkipTrack}
-					/>
-				)}
+			<div className='flex w-full items-center gap-2 lg:contents'>
+				<SecondaryButton
+					type='button'
+					onClick={onLeave}
+					className='shrink-0 px-2.5! py-2.5! text-[0.78rem]! text-danger! hover:border-danger/30! hover:bg-danger/8! sm:px-4! lg:col-start-1 lg:row-start-1 lg:justify-self-start'
+				>
+					Quitter
+				</SecondaryButton>
 
-				{gameState && isHostPlayer && !gameOver && (
-					<IconButton
-						label='Relancer la partie'
-						icon={<IconRefresh />}
-						onClick={onRestartGame}
-					/>
-				)}
+				<div className='ml-auto flex min-w-0 items-center justify-end gap-1 lg:col-start-3 lg:row-start-1 lg:ml-0 lg:gap-3 lg:justify-self-end'>
+					{roundInFlight && isHostPlayer && (
+						<IconButton
+							label='Passer la musique'
+							icon={<IconSkip />}
+							onClick={onSkipTrack}
+						/>
+					)}
 
-				<div className='flex gap-4'>
+					{/* Mobile reaches the same action through the settings sheet, so
+					    the footer keeps a single tidy row. */}
+					{gameState && isHostPlayer && !gameOver && (
+						<div className='hidden lg:block'>
+							<IconButton
+								label='Relancer la partie'
+								icon={<IconRefresh />}
+								onClick={onRestartGame}
+							/>
+						</div>
+					)}
+
 					{!gameOver && isUnlocked && (
 						<YoutubeVolumeControl volume={volume} onChange={onVolumeChange} />
 					)}
 					{!gameOver && !isUnlocked && canUnlock && (
-						<IconButton
-							label='Activer le son'
-							icon={<IconVolume />}
+						<SecondaryButton
+							type='button'
 							onClick={onUnlock}
-						/>
+							className='px-2.5! py-2.5! text-[0.76rem]! sm:px-3.5! sm:text-[0.8rem]!'
+						>
+							<IconVolume />
+							<span className='hidden min-[360px]:inline'>Activer le son</span>
+						</SecondaryButton>
 					)}
 					{canOpenPlayers && (
 						<IconButton

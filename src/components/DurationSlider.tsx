@@ -30,9 +30,9 @@ export default function DurationSlider({
 					step={DURATION_STEP}
 					value={value}
 					onChange={(e) => onChange(Number(e.target.value))}
-					className='w-full accent-accent-blue'
+					className='w-full accent-coral'
 				/>
-				<span className='w-10 shrink-0 text-right text-[0.9rem] text-lavender/68'>
+				<span className='w-11 shrink-0 rounded-full bg-surface px-2 py-0.5 text-center text-[0.85rem] font-semibold text-coral-deep'>
 					{value}s
 				</span>
 			</div>

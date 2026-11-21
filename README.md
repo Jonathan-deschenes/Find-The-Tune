@@ -1,7 +1,7 @@
-# Bludster (`hitster-copy`)
+# Find The Tune
 
-A self-hosted Hitster clone: players join a lobby, a track plays, everyone types their guess, the
-round pays out points.
+A self-hosted music blind-test game: players join a lobby, a track plays, everyone types their
+guess, and the round pays out points.
 
 **Stack:** React 19 + TypeScript + Vite + Tailwind v4 (SPA) · Supabase (Postgres + Realtime + Edge
 Functions), the only backend · Spotify for metadata, YouTube IFrame API for playback.
@@ -243,11 +243,16 @@ no Spotify auth in the frontend.
   ```
   `verbatimModuleSyntax` is on, so type-only imports **must** use `import type`.
 - **Formatting.** Tabs. Double quotes in `.ts`/`.tsx`, single quotes for JSX attributes.
-- **Styling.** Tailwind v4 with `@theme` tokens in `src/index.css` (`bg-deep`, `purple`, `purple-light`,
-  `purple-soft`, `accent-blue`, `lavender`, `font-display`/`font-body`). **Use tokens, never raw hex**;
-  opacity modifiers (`text-lavender/68`) are house style. Four `@utility` classes carry repeated strings:
-  `glass-panel` (bordered translucent surfaces), `field-input` (inputs — **surface + focus ring only**,
-  padding/font per-site), `field-label`, `control-shell` (box around a toggle/slider).
+- **Styling.** Tailwind v4 with `@theme` tokens in `src/index.css` (`bg-cream`, `ink`, `ink-soft`,
+  `coral`, `orange`, `pink`, `sun`, `font-display`/`font-body`). **Use tokens, never raw hex**; opacity
+  modifiers (`text-ink/60`) are house style. Four `@utility` classes carry repeated strings:
+  `glass-panel` (warm bordered surfaces), `field-input` (inputs — **surface + focus ring only**,
+  padding/font per-site), `field-label`, `control-shell` (box around a toggle/slider). `brand-gradient` and
+  `brand-text` carry the logo gradient. Game-type visuals are keyed by playlist id in
+  `src/constants/categoryVisuals.tsx`, never by label. **Theme** is a `dark` class on `<html>`:
+  `.dark` overrides the semantic tokens, so token-based utilities switch automatically. The choice is
+  stored under `find-the-tune-theme`, applied before paint by the inline script in `index.html`, and
+  toggled from `ThemeToggle.tsx`.
 - **Shared UI.** Buttons from `Button.tsx`: `PrimaryButton`, `SecondaryButton`, `IconButton` (square
   icon-only; `label` = aria-label + title, plus `icon`) — don't hand-roll. `DurationSlider` is the
   shared length control; give each call site a distinct `id`. Icons are inline SVG in
@@ -289,8 +294,7 @@ no Spotify auth in the frontend.
   overflow-hidden` everywhere to clip the drifting blobs.
 - **`rankPlayers` (`src/util/`) returns the pre-sort index as `toneIndex`** — `PlayerAvatar` picks its
   gradient from it, so a player keeps its colour as standings move. Don't re-derive via sort + `findIndex`.
-- **One pre-existing lint error** in `LobbyQuestionBox.tsx` (`react-hooks/set-state-in-effect`). Exactly
-  one problem from `npm run lint` is the clean baseline.
+- **`npm run lint` is clean.** Keep it at zero problems. `npm run build` still typechecks first.
 
 ---
 

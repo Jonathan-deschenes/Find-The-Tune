@@ -58,12 +58,14 @@ interface HostActionButtonProps {
 	/** The revealed round was the game's last one. */
 	isFinalRound?: boolean;
 	onClick: () => void;
+	className?: string;
 }
 
 export default function HostActionButton({
 	status,
 	isFinalRound = false,
 	onClick,
+	className = "",
 }: HostActionButtonProps) {
 	const hostAction =
 		isFinalRound && status === GameStatus.Finished
@@ -75,7 +77,7 @@ export default function HostActionButton({
 	return (
 		<ButtonComponent
 			type='submit'
-			className='w-fit active:scale-[0.98]'
+			className={`active:scale-[0.98] ${className}`}
 			onClick={onClick}
 		>
 			{hostAction.icon}

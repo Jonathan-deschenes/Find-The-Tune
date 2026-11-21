@@ -41,7 +41,7 @@ export default function PodiumPlace({
 			{/* Kept in the layout for 2nd and 3rd so the three columns stay aligned. */}
 			<span
 				aria-hidden='true'
-				className={`text-[#ffd76a] ${isWinner ? "" : "invisible"}`}
+				className={`text-coral-deep ${isWinner ? "" : "invisible"}`}
 			>
 				<IconTrophy />
 			</span>
@@ -56,12 +56,12 @@ export default function PodiumPlace({
 				glow={isWinner}
 			/>
 
-			<span className='text-[0.85rem] font-bold text-accent-blue'>
+			<span className='text-[0.85rem] font-bold text-coral-deep'>
 				{player.score ?? 0} pts
 			</span>
 
 			<div
-				className={`flex w-full items-center justify-center rounded-t-2xl border-t border-white/25 font-display text-2xl font-bold sm:text-3xl ${PEDESTAL_HEIGHTS[rank] ?? PEDESTAL_HEIGHTS[3]} ${RANK_STYLES[rank] ?? "bg-lavender/10 text-lavender/68"}`}
+				className={`flex w-full items-center justify-center rounded-t-2xl border-t border-white/50 font-display text-2xl font-bold shadow-[0_-10px_30px_-18px_rgba(43,21,24,0.45)] sm:text-3xl ${PEDESTAL_HEIGHTS[rank] ?? PEDESTAL_HEIGHTS[3]} ${RANK_STYLES[rank] ?? "bg-ink/8 text-ink-soft"}`}
 			>
 				{rank}
 			</div>

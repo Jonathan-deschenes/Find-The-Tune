@@ -8,19 +8,26 @@ import {
 	storeLobbySessionToken,
 } from "../lib/lobbies/session";
 import { gameModeOptions, musicStyle } from "../constants/createGameOptions";
+import { filterGameModesForCategory } from "../util";
 import { usePlayerIdentity } from "./usePlayerIdentity";
 
-export function useCreateGameForm() {
+export function useCreateGameForm(initialCategoryValue?: string | null) {
 	const navigate = useNavigate();
 
 	const { player, handlePseudoName } = usePlayerIdentity(true);
+
+	const initialCategory =
+		musicStyle.find((style) => style.value === initialCategoryValue) ??
+		musicStyle[0];
+	const initialMode =
+		filterGameModesForCategory(initialCategory.value)[0] ?? gameModeOptions[0];
 
 	const [gameFormSettings, setGameFormSettings] =
 		useState<createGameFormSettingsProps>({
 			name: "",
 			password: "",
-			category: musicStyle[0],
-			mode: gameModeOptions[0],
+			category: initialCategory,
+			mode: initialMode,
 			public: true,
 			rounds: 10,
 			duration: 30,

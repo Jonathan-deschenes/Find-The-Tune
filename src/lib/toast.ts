@@ -4,10 +4,10 @@ import "toastify-js/src/toastify.css";
 type ToastVariant = "join" | "leave" | "closed" | "error";
 
 const VARIANT_BACKGROUND: Record<ToastVariant, string> = {
-	join: "linear-gradient(135deg, #47bfff, #7e14ff)",
-	leave: "linear-gradient(135deg, #863bff, #7e14ff)",
-	closed: "linear-gradient(135deg, #ff4d6d, #7e14ff)",
-	error: "linear-gradient(135deg, #ff4d6d, #ff8a3d)",
+	join: "linear-gradient(135deg, #ff914d, #ff5757)",
+	leave: "linear-gradient(135deg, #ff7ab3, #ff5757)",
+	closed: "linear-gradient(135deg, #ff3833, #ff914d)",
+	error: "linear-gradient(135deg, #d93030, #ff7a4d)",
 };
 
 export function showToast(text: string, variant: ToastVariant = "leave") {

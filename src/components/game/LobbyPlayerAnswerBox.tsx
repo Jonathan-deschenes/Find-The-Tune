@@ -29,12 +29,12 @@ export default function LobbyPlayerAnswerBox({
 	compact = false,
 }: LobbyPlayerAnswerBoxProps) {
 	const surface = correct
-		? "border-emerald-400/40 bg-emerald-400/[0.08]"
-		: "border-lavender/14 bg-lavender/3";
+		? "border-success/30 bg-success/8"
+		: "border-ink/8 bg-cream-deep/55";
 
 	const pointsBadge = correct
-		? "bg-emerald-400/16 text-emerald-300"
-		: "bg-lavender/8 text-lavender/44";
+		? "bg-success/12 text-success"
+		: "bg-ink/8 text-ink-soft";
 
 	if (compact) {
 		return (
@@ -54,7 +54,7 @@ export default function LobbyPlayerAnswerBox({
 				</span>
 
 				<span
-					className={`min-w-0 flex-1 truncate text-right text-xs ${answer ? "" : "text-lavender/44 italic"}`}
+					className={`min-w-0 flex-1 truncate text-right text-xs ${answer ? "text-ink" : "text-ink-soft italic"}`}
 					title={answer || undefined}
 				>
 					{answer ? answer : "Aucune réponse"}
@@ -82,7 +82,7 @@ export default function LobbyPlayerAnswerBox({
 			/>
 
 			<h3
-				className={`min-w-0 truncate ${answer ? "" : "text-lavender/44 italic"}`}
+				className={`min-w-0 truncate ${answer ? "text-ink" : "text-ink-soft italic"}`}
 				title={answer || undefined}
 			>
 				{answer ? answer : "Aucune réponse"}

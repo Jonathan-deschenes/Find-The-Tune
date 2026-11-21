@@ -10,7 +10,7 @@ export default function YoutubeVolumeControl({
 	onChange,
 }: YoutubeVolumeControlProps) {
 	return (
-		<label className='flex items-center gap-2 text-lavender/68'>
+		<label className='flex items-center gap-2 text-ink-soft'>
 			<IconVolume />
 			<input
 				type='range'
@@ -18,7 +18,7 @@ export default function YoutubeVolumeControl({
 				max={100}
 				value={Math.round(volume * 100)}
 				onChange={(e) => onChange(Number(e.target.value) / 100)}
-				className='w-28 accent-accent-blue'
+				className='w-14 accent-coral sm:w-24 lg:w-28'
 				aria-label='Volume'
 			/>
 		</label>

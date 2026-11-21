@@ -41,21 +41,26 @@ export default function PodiumStage({
 	);
 
 	return (
-		<main className='relative z-10 flex w-full flex-1 flex-col items-center px-4 py-2 sm:px-8 lg:min-h-0 lg:overflow-y-auto lg:px-12'>
+		<main className='relative z-10 flex w-full flex-1 flex-col items-center px-4 py-3 sm:px-8 lg:min-h-0 lg:overflow-y-auto lg:px-12'>
 			<div className='my-auto flex w-full max-w-2xl flex-col items-center gap-6 py-4'>
 				<header className='flex flex-col items-center gap-2 text-center'>
-					<h1 className='bg-linear-to-br from-lavender via-purple-soft to-accent-blue bg-clip-text font-display text-3xl font-bold text-transparent sm:text-4xl'>
+					<span className='text-[0.72rem] font-semibold uppercase tracking-[0.16em] text-coral-deep'>
+						Classement final
+					</span>
+					<h1 className='brand-text font-display text-3xl font-extrabold tracking-[-0.02em] sm:text-4xl'>
 						Partie terminée
 					</h1>
 					{gameState && (
-						<p className='text-sm text-lavender/68'>
+						<p className='text-sm text-ink-soft'>
 							{gameState.totalRounds} manches
 							{categoryLabel ? ` · ${categoryLabel}` : ""}
 						</p>
 					)}
 					{winner && (
-						<p className='mt-1 flex items-center gap-2 rounded-full border border-[#ffd76a]/40 bg-[#ffd76a]/10 px-4 py-1.5 text-[0.9rem] font-semibold text-[#ffd76a]'>
-							<IconCrown />
+						<p className='mt-1 flex items-center gap-2 rounded-full border border-sun/70 bg-sun/20 px-4 py-1.5 text-[0.9rem] font-semibold text-ink'>
+							<span className='text-coral-deep'>
+								<IconCrown />
+							</span>
 							{playerDisplayName(
 								winner.pseudo,
 								winner.id === currentPlayerId,
@@ -79,7 +84,7 @@ export default function PodiumStage({
 
 				{rest.length > 0 && (
 					<div className='flex w-full max-w-md flex-col glass-panel'>
-						<h2 className='mb-3 font-display text-[0.95rem] font-bold text-lavender/80'>
+						<h2 className='mb-3 font-display text-[0.95rem] font-bold text-ink'>
 							Autres joueurs
 						</h2>
 						<ol className='flex max-h-40 flex-col gap-2 overflow-y-auto pr-1'>
@@ -89,26 +94,26 @@ export default function PodiumStage({
 								return (
 									<li
 										key={player.id}
-										className={`flex items-center gap-3 rounded-2xl border px-4 py-2.5 ${
+										className={`flex items-center gap-3 rounded-2xl border px-3.5 py-2.5 ${
 											isYou
-												? "border-accent-blue bg-purple/12"
-												: "border-lavender/14 bg-lavender/3"
+												? "border-coral/35 bg-blush/55"
+												: "border-ink/8 bg-cream-deep/45"
 										}`}
 									>
-										<span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lavender/10 text-[0.8rem] font-bold text-lavender/68'>
+										<span className='flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-ink/8 text-[0.8rem] font-bold text-ink-soft'>
 											{rank}
 										</span>
-										<span className='flex min-w-0 flex-1 items-center gap-1.5 truncate text-[0.9rem] font-medium'>
+										<span className='flex min-w-0 flex-1 items-center gap-1.5 truncate text-[0.9rem] font-medium text-ink'>
 											<span className='truncate'>
 												{playerDisplayName(player.pseudo, isYou)}
 											</span>
 											{player.host && (
-												<span className='shrink-0 text-accent-blue'>
+												<span className='shrink-0 text-coral-deep'>
 													<IconCrown />
 												</span>
 											)}
 										</span>
-										<span className='shrink-0 text-[0.95rem] font-bold text-accent-blue'>
+										<span className='shrink-0 text-[0.95rem] font-bold text-coral-deep'>
 											{player.score ?? 0} pts
 										</span>
 									</li>
@@ -128,7 +133,7 @@ export default function PodiumStage({
 						Nouvelle partie
 					</PrimaryButton>
 				) : (
-					<p className='text-center text-sm text-lavender/60'>
+					<p className='text-center text-sm text-ink-soft'>
 						En attente de l'hôte pour relancer une partie…
 					</p>
 				)}

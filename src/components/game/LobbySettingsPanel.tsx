@@ -33,11 +33,13 @@ export default function LobbySettingsPanel({
 				className={`flex shrink-0 items-center justify-between gap-2 ${isOpen ? "mb-4" : ""}`}
 			>
 				<span className='flex items-center gap-2'>
-					<IconSettings />
-					<h2 className='font-display text-lg font-bold'>Paramètres</h2>
+					<span className='text-coral-deep'>
+						<IconSettings />
+					</span>
+					<h2 className='font-display text-lg font-bold text-ink'>Paramètres</h2>
 				</span>
 				<span
-					className={`flex h-6 w-6 items-center justify-center rounded-full bg-lavender/10 text-lavender/85 transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
+					className={`flex h-6 w-6 items-center justify-center rounded-full bg-cream-deep text-ink-soft transition-transform duration-200 ${isOpen ? "rotate-45" : ""}`}
 				>
 					<IconPlus />
 				</span>
