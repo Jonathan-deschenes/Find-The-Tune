@@ -4,7 +4,7 @@ export const musicStyle: gameCategoryProps[] = [
 	{ value: "5uTIjINVLkamPugISdx3Rg", label: "Soirée d'été" },
 	{ value: "3tRlJUnhjHmNMTQM5dIV1b", label: "Francophone" },
 	{ value: "4PaAYhJOgMIdWKkAKx3KBU", label: "Rock" },
-	{ value: "4hS4xpg6lzOrKqA3kAbGdW", label: "Jeux vidéo" },
+	{ value: "0kZnANQeBttHoxZdI7MKpy", label: "Jeux vidéo" },
 	{ value: "4OU4FTKX6U5rlPy7qNiaDg", label: "Films et séries" },
 	{ value: "30Cg0Hd6oNIO4mTxN1RECG", label: "Édition Noël" },
 	//{ value: "09cv5duYGfbvb9kh8Z0iGj", label: "Test" }, // comment in production
@@ -16,7 +16,7 @@ export const musicStyle: gameCategoryProps[] = [
  * Keyed by playlist id — labels get reworded, ids don't.
  */
 export const TITLE_ONLY_PLAYLISTS = new Set([
-	"4hS4xpg6lzOrKqA3kAbGdW",
+	"0kZnANQeBttHoxZdI7MKpy",
 	"4OU4FTKX6U5rlPy7qNiaDg",
 ]);
 
