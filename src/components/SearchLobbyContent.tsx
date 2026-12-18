@@ -59,27 +59,6 @@ export default function SearchLobbyContent({ onSubmit }: ModalContentProps) {
 					onSubmit={handleFormSubmit}
 					className='flex flex-col gap-3.5 rounded-2xl border border-coral/25 bg-surface p-4 shadow-[0_16px_34px_-22px_rgba(255,56,51,0.55)]'
 				>
-					<div className='flex items-center gap-3'>
-						<span
-							className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${selectedVisual.iconClass}`}
-						>
-							<SelectedIcon />
-						</span>
-						<div className='min-w-0'>
-							<p className='text-[0.72rem] font-semibold tracking-[0.08em] text-ink-soft uppercase'>
-								Prêt à rejoindre
-							</p>
-							<p className='truncate font-display text-[1.05rem] font-bold text-ink'>
-								{selectedLobbyRow.name}
-							</p>
-							<p className='truncate text-[0.78rem] text-ink-soft'>
-								{selectedLobbyRow.category.label} ·{" "}
-								{selectedLobbyRow.players.length} joueur
-								{selectedLobbyRow.players.length > 1 ? "s" : ""}
-							</p>
-						</div>
-					</div>
-
 					<PasswordField
 						id='search-lobby-password'
 						label='Mot de passe'

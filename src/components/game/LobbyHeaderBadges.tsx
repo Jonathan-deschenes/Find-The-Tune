@@ -39,13 +39,13 @@ export default function LobbyHeaderBadges({
 	return (
 		<div className='flex flex-col items-center justify-center text-center space-y-2'>
 			<div
-				className='w-full rounded-full border border-coral/20 bg-blush/60 px-3 py-1.5 font-semibold text-coral-deep flex justify-center items-center gap-2 hover:cursor-pointer'
+				className='rounded-full border border-coral/20 bg-blush/60 px-3 py-1.5 font-semibold text-coral-deep flex justify-center items-center gap-2 hover:cursor-pointer'
 				onClick={() => {
 					void copyToClipboard(code);
 					showToast("Le code est copié!");
 				}}
 			>
-				<span className='text-2xl'>{code}</span>
+				<span className='text-xl'>{code}</span>
 				<CopyIcon />
 			</div>
 			<div className='relative z-10 flex flex-wrap items-center justify-center gap-2 text-center'>
