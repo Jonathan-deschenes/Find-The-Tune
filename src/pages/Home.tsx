@@ -1,36 +1,23 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import PageBackground from "../components/PageBackground";
 import TopBar from "../components/TopBar";
 import Logo from "../components/Logo";
 import HowToPlay from "../components/HowToPlay";
 import { PrimaryButton } from "../components/Button";
 import { IconMusic, IconPlay } from "../components/icons/GameIcons";
-import PlayModal, { type PlayModalTab } from "../components/PlayModal";
+import PlayModal from "../components/PlayModal";
 import { musicStyle } from "../constants/createGameOptions";
 import { getCategoryVisual } from "../constants/categoryVisuals";
 
-interface HomeProps {
-	initialTab?: PlayModalTab;
-}
+export default function Home() {
+	const [open, setOpen] = useState(false);
 
-export default function Home({ initialTab }: HomeProps) {
-	const navigate = useNavigate();
-	const [tab, setTab] = useState<PlayModalTab>(initialTab ?? "create");
-	const [open, setOpen] = useState(!!initialTab);
-	const [initialCategoryValue, setInitialCategoryValue] = useState<
-		string | null
-	>(null);
-
-	const openModal = (nextTab: PlayModalTab, categoryValue?: string) => {
-		setTab(nextTab);
-		setInitialCategoryValue(categoryValue ?? null);
+	const openModal = () => {
 		setOpen(true);
 	};
 
 	const closeModal = () => {
 		setOpen(false);
-		if (initialTab) navigate("/", { replace: true });
 	};
 
 	return (
@@ -60,7 +47,7 @@ export default function Home({ initialTab }: HomeProps) {
 
 							<PrimaryButton
 								className='w-full sm:w-auto mt-6'
-								onClick={() => openModal("create")}
+								onClick={openModal}
 							>
 								<IconPlay />
 								Commencer
@@ -132,7 +119,7 @@ export default function Home({ initialTab }: HomeProps) {
 									<button
 										key={category.value}
 										type='button'
-										onClick={() => openModal("create", category.value)}
+										onClick={openModal}
 										aria-label={`Créer une partie ${category.label}`}
 										className='group flex min-h-[6.5rem] flex-col items-start gap-2 rounded-2xl border border-ink/8 bg-surface/70 p-3 text-left shadow-[0_10px_26px_-20px_rgba(43,21,24,0.4)] transition duration-200 hover:-translate-y-1 hover:border-coral/35 hover:bg-surface hover:shadow-[0_16px_32px_-18px_rgba(255,56,51,0.45)]'
 									>
@@ -145,7 +132,7 @@ export default function Home({ initialTab }: HomeProps) {
 											{category.label}
 										</span>
 										<span className='mt-auto text-[0.68rem] font-semibold text-coral-deep transition-opacity sm:opacity-0 sm:group-hover:opacity-100'>
-											Créer une partie →
+											Commencer →
 										</span>
 									</button>
 								);
@@ -179,13 +166,7 @@ export default function Home({ initialTab }: HomeProps) {
 				</footer>
 			</div>
 
-			<PlayModal
-				open={open}
-				tab={tab}
-				onTabChange={setTab}
-				onClose={closeModal}
-				initialCategoryValue={initialCategoryValue}
-			/>
+			<PlayModal open={open} onClose={closeModal} />
 		</PageBackground>
 	);
 }

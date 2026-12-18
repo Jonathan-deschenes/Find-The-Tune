@@ -6,8 +6,6 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/create" element={<Home initialTab="create" />} />
-      <Route path="/join" element={<Home initialTab="join" />} />
       <Route path="/game/:code" element={<Game />} />
     </Routes>
   );
