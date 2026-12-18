@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import bcrypt from "bcryptjs-react";
 import type { lobbyRowProps } from "../types";
@@ -24,20 +24,21 @@ export function useJoinGameForm() {
 	const [isSubmitting, setIsSubmitting] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
-	function selectLobby(row: lobbyRowProps) {
+	function selectLobby(row: lobbyRowProps | null) {
 		setError(null);
 		setPassword("");
 		setSelectedLobbyRow(row);
 	}
 
-	async function handleCodeSearch() {
-		if (!code) return;
+	async function handleCodeSearch(nextCode: string = code) {
+		const normalized = nextCode.trim();
+		if (!normalized) return;
 
 		setError(null);
 		setIsSearchingCode(true);
 
 		try {
-			const row = await findLobbyRowByCode(code);
+			const row = await findLobbyRowByCode(normalized);
 			if (!row) {
 				setError("Aucun lobby ne correspond à ce code.");
 				return;
@@ -51,9 +52,8 @@ export function useJoinGameForm() {
 		}
 	}
 
-	async function handleJoin(event: FormEvent<HTMLFormElement>) {
-		event.preventDefault();
-		if (!selectedLobbyRow) return;
+	async function joinSelectedLobby() {
+		if (!selectedLobbyRow) return false;
 
 		setError(null);
 		setIsSubmitting(true);
@@ -65,7 +65,7 @@ export function useJoinGameForm() {
 			);
 			if (!passwordMatches) {
 				setError("Mot de passe incorrect.");
-				return;
+				return false;
 			}
 
 			const sessionToken = createLobbySessionToken();
@@ -74,9 +74,11 @@ export function useJoinGameForm() {
 			navigate(`/game/${lobby.generatedCode}?current=${player.id}`, {
 				state: lobby,
 			});
+			return true;
 		} catch (err) {
 			console.error(err);
 			setError("Une erreur est survenue, réessaie.");
+			return false;
 		} finally {
 			setIsSubmitting(false);
 		}
@@ -102,7 +104,7 @@ export function useJoinGameForm() {
 		error,
 		selectLobby,
 		handleCodeSearch,
-		handleJoin,
+		joinSelectedLobby,
 		canSearchCode,
 		canJoin,
 	};

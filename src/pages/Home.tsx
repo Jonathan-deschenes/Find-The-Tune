@@ -1,39 +1,19 @@
-import { useState } from "react";
 import PageBackground from "../components/PageBackground";
 import TopBar from "../components/TopBar";
 import Logo from "../components/Logo";
 import HowToPlay from "../components/HowToPlay";
 import { PrimaryButton } from "../components/Button";
 import { IconMusic, IconPlay } from "../components/icons/GameIcons";
-import PlayModal from "../components/PlayModal";
-import PersonalizationModal from "../components/PersonalizationModal";
 import { musicStyle } from "../constants/createGameOptions";
 import { getCategoryVisual } from "../constants/categoryVisuals";
-import {
-	hasCompletedPersonalization,
-	markPersonalizationComplete,
-} from "../lib/theme";
+import { hasCompletedPersonalization } from "../lib/theme";
+import { useModal } from "../hooks/modalContext";
 
 export default function Home() {
-	const [playOpen, setPlayOpen] = useState(false);
-	const [personalizationOpen, setPersonalizationOpen] = useState(false);
+	const { openModal } = useModal();
 
-	const openModal = () => {
-		if (!hasCompletedPersonalization()) {
-			setPersonalizationOpen(true);
-			return;
-		}
-		setPlayOpen(true);
-	};
-
-	const closePlayModal = () => {
-		setPlayOpen(false);
-	};
-
-	const confirmPersonalization = () => {
-		markPersonalizationComplete();
-		setPersonalizationOpen(false);
-		setPlayOpen(true);
+	const openPlayFlow = () => {
+		openModal(hasCompletedPersonalization() ? "play" : "personnalization");
 	};
 
 	return (
@@ -63,7 +43,7 @@ export default function Home() {
 
 							<PrimaryButton
 								className='w-full sm:w-auto mt-6'
-								onClick={openModal}
+								onClick={openPlayFlow}
 							>
 								<IconPlay />
 								Commencer
@@ -135,7 +115,7 @@ export default function Home() {
 									<button
 										key={category.value}
 										type='button'
-										onClick={openModal}
+										onClick={openPlayFlow}
 										aria-label={`Créer une partie ${category.label}`}
 										className='group flex min-h-[6.5rem] flex-col items-start gap-2 rounded-2xl border border-ink/8 bg-surface/70 p-3 text-left shadow-[0_10px_26px_-20px_rgba(43,21,24,0.4)] transition duration-200 hover:-translate-y-1 hover:border-coral/35 hover:bg-surface hover:shadow-[0_16px_32px_-18px_rgba(255,56,51,0.45)]'
 									>
@@ -181,12 +161,6 @@ export default function Home() {
 					<span>Fait pour les soirées entre amis.</span>
 				</footer>
 			</div>
-
-			<PersonalizationModal
-				open={personalizationOpen}
-				onConfirm={confirmPersonalization}
-			/>
-			<PlayModal open={playOpen} onClose={closePlayModal} />
 		</PageBackground>
 	);
 }

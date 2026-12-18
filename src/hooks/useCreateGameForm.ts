@@ -70,10 +70,12 @@ export function useCreateGameForm(initialCategoryValue?: string | null) {
 			navigate(`/game/${lobby.generatedCode}?current=${player.id}`, {
 				state: lobby,
 			});
+			return true;
 		} catch (err) {
 			console.error(err);
 			setError("Impossible de créer le lobby, réessaie.");
 			setIsSubmitting(false);
+			return false;
 		}
 	}
 

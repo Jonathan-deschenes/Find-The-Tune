@@ -1,4 +1,4 @@
-const CODE_LENGTH = 4;
+export const CODE_LENGTH = 6;
 const CODE_CHARS = "0123456789";
 
 export function getRandomCode(length = CODE_LENGTH, chars = CODE_CHARS) {
