@@ -196,8 +196,10 @@ no Spotify auth in the frontend.
   first with `npm run warm-cache`.
 - **Warming (`scripts/warm-youtube-cache.mjs`, `npm run warm-cache`).** Default mode resolves candidate
   ids via YouTube's public innertube search (**zero Data API quota**) and hands them to `youtube-match`
-  to verify + cache. Fetches every playlist in full, dedups across playlists, records progress locally so
-  re-runs never re-resolve. `--api-search` uses the metered 100-unit `search.list` path.
+  to verify + cache. Fetches every playlist in full, dedups across playlists, and checks the real
+  `youtube_match_cache` (through `youtube-match`'s cache-only path) so it only resolves missing tracks —
+  re-runs, including fresh CI checkouts with no local state, skip a fully-warmed cache. `--api-search`
+  uses the metered 100-unit `search.list` path.
 - **`youtube-match` search path is two-stage:** `search.list?videoEmbeddable=true` for up to 8 raw
   candidates, then a batched `videos.list?part=status` (chunked at 50) keeps only currently-embeddable
   ones (the search index lags real status). Up to `VERIFIED_CANDIDATES_PER_TRACK` (5) survivors in
