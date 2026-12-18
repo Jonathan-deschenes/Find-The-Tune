@@ -22,10 +22,10 @@ jobs:
           node-version: ${{ matrix.node-version }}
           cache: "npm"
 
-      - run: npm lint
+      - run: npm run lint
 
-      - run: npm test
+      - run: npm run test
 
-      - run: npm warm-cache
+      - run: npm run warm-cache
 
       - run: npm run build --if-present
