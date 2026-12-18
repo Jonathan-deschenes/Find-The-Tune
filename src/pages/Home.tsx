@@ -4,9 +4,8 @@ import PageBackground from "../components/PageBackground";
 import TopBar from "../components/TopBar";
 import Logo from "../components/Logo";
 import HowToPlay from "../components/HowToPlay";
-import { PrimaryButton, SecondaryButton } from "../components/Button";
-import { IconArrowRight, IconPlus } from "../components/icons/FormIcons";
-import { IconMusic } from "../components/icons/GameIcons";
+import { PrimaryButton } from "../components/Button";
+import { IconMusic, IconPlay } from "../components/icons/GameIcons";
 import PlayModal, { type PlayModalTab } from "../components/PlayModal";
 import { musicStyle } from "../constants/createGameOptions";
 import { getCategoryVisual } from "../constants/categoryVisuals";
@@ -59,22 +58,13 @@ export default function Home({ initialTab }: HomeProps) {
 								d'installation, pas de compte : un code suffit.
 							</p>
 
-							<div className='mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start'>
-								<PrimaryButton
-									className='w-full sm:w-auto'
-									onClick={() => openModal("create")}
-								>
-									<IconPlus />
-									Créer une partie
-								</PrimaryButton>
-								<SecondaryButton
-									className='w-full sm:w-auto'
-									onClick={() => openModal("join")}
-								>
-									<IconArrowRight />
-									Rejoindre une partie
-								</SecondaryButton>
-							</div>
+							<PrimaryButton
+								className='w-full sm:w-auto mt-6'
+								onClick={() => openModal("create")}
+							>
+								<IconPlay />
+								Commencer
+							</PrimaryButton>
 
 							<p className='mt-4 flex items-center justify-center gap-2 text-[0.78rem] text-ink-soft lg:justify-start'>
 								<span className='flex h-6 w-6 items-center justify-center rounded-full bg-blush text-coral-deep [&_svg]:h-4 [&_svg]:w-4'>

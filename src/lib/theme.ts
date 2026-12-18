@@ -1,6 +1,8 @@
+import { StorageKeys, StorageUtility } from "../hooks/useStorage";
+
 export type Theme = "light" | "dark";
 
-export const THEME_STORAGE_KEY = "find-the-tune-theme";
+const LEGACY_THEME_STORAGE_KEY = "find-the-tune-theme";
 
 export const THEME_COLORS: Record<Theme, string> = {
 	light: "#fff8f2",
@@ -12,12 +14,22 @@ export function isTheme(value: unknown): value is Theme {
 }
 
 export function getStoredTheme(): Theme | null {
+	const stored = StorageUtility.getItem<Theme>(StorageKeys.THEME);
+	if (isTheme(stored)) return stored;
+
+	// One-time migration from the raw key used before StorageUtility.
 	try {
-		const stored = localStorage.getItem(THEME_STORAGE_KEY);
-		return isTheme(stored) ? stored : null;
+		const legacy = localStorage.getItem(LEGACY_THEME_STORAGE_KEY);
+		if (isTheme(legacy)) {
+			persistTheme(legacy);
+			localStorage.removeItem(LEGACY_THEME_STORAGE_KEY);
+			return legacy;
+		}
 	} catch {
-		return null;
+		/* localStorage unavailable */
 	}
+
+	return null;
 }
 
 export function getSystemTheme(): Theme {
@@ -54,9 +66,5 @@ export function applyTheme(theme: Theme): void {
 }
 
 export function persistTheme(theme: Theme): void {
-	try {
-		localStorage.setItem(THEME_STORAGE_KEY, theme);
-	} catch {
-		/* localStorage unavailable */
-	}
+	StorageUtility.setItem(StorageKeys.THEME, theme);
 }

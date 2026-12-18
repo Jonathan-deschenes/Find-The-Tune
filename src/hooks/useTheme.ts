@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import {
-	THEME_STORAGE_KEY,
 	applyTheme,
 	getInitialTheme,
+	getStoredTheme,
 	getSystemTheme,
-	isTheme,
 	persistTheme,
 	type Theme,
 } from "../lib/theme";
+import { StorageKeys } from "./useStorage";
 
 export function useTheme() {
 	const [theme, setTheme] = useState<Theme>(getInitialTheme);
@@ -19,11 +19,9 @@ export function useTheme() {
 	// Keep tabs in sync when the theme changes elsewhere.
 	useEffect(() => {
 		function handleStorage(event: StorageEvent) {
-			if (event.key !== THEME_STORAGE_KEY) return;
+			if (event.key !== StorageKeys.THEME) return;
 
-			const next = isTheme(event.newValue)
-				? event.newValue
-				: getSystemTheme();
+			const next = getStoredTheme() ?? getSystemTheme();
 			applyTheme(next);
 			setTheme(next);
 		}
