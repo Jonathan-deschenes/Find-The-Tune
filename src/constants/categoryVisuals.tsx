@@ -39,7 +39,7 @@ export const CATEGORY_VISUALS: Record<string, categoryVisualProps> = {
 		gradient: "from-ink via-coral-deep to-orange",
 		iconClass: "bg-ink/10 text-ink",
 	},
-	"4hS4xpg6lzOrKqA3kAbGdW": {
+	"0kZnANQeBttHoxZdI7MKpy": {
 		Icon: IconGamepad,
 		description: "Devine de quel jeu vidéo vient cette musique.",
 		gradient: "from-pink via-coral to-orange",
