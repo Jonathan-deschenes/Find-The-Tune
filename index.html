@@ -17,7 +17,20 @@
       (function () {
         var theme = null;
         try {
-          theme = window.localStorage.getItem("find-the-tune-theme");
+          var stored = window.localStorage.getItem("THEME");
+          if (stored !== null) {
+            var parsed = JSON.parse(stored);
+            if (parsed === "dark" || parsed === "light") theme = parsed;
+          }
+        } catch (error) {
+          /* localStorage unavailable or invalid value */
+        }
+
+        try {
+          if (theme !== "dark" && theme !== "light") {
+            var legacy = window.localStorage.getItem("find-the-tune-theme");
+            if (legacy === "dark" || legacy === "light") theme = legacy;
+          }
         } catch (error) {
           /* localStorage unavailable */
         }

@@ -6,18 +6,34 @@ import HowToPlay from "../components/HowToPlay";
 import { PrimaryButton } from "../components/Button";
 import { IconMusic, IconPlay } from "../components/icons/GameIcons";
 import PlayModal from "../components/PlayModal";
+import PersonalizationModal from "../components/PersonalizationModal";
 import { musicStyle } from "../constants/createGameOptions";
 import { getCategoryVisual } from "../constants/categoryVisuals";
+import {
+	hasCompletedPersonalization,
+	markPersonalizationComplete,
+} from "../lib/theme";
 
 export default function Home() {
-	const [open, setOpen] = useState(false);
+	const [playOpen, setPlayOpen] = useState(false);
+	const [personalizationOpen, setPersonalizationOpen] = useState(false);
 
 	const openModal = () => {
-		setOpen(true);
+		if (!hasCompletedPersonalization()) {
+			setPersonalizationOpen(true);
+			return;
+		}
+		setPlayOpen(true);
 	};
 
-	const closeModal = () => {
-		setOpen(false);
+	const closePlayModal = () => {
+		setPlayOpen(false);
+	};
+
+	const confirmPersonalization = () => {
+		markPersonalizationComplete();
+		setPersonalizationOpen(false);
+		setPlayOpen(true);
 	};
 
 	return (
@@ -166,7 +182,11 @@ export default function Home() {
 				</footer>
 			</div>
 
-			<PlayModal open={open} onClose={closeModal} />
+			<PersonalizationModal
+				open={personalizationOpen}
+				onConfirm={confirmPersonalization}
+			/>
+			<PlayModal open={playOpen} onClose={closePlayModal} />
 		</PageBackground>
 	);
 }

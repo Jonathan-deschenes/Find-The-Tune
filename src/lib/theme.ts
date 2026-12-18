@@ -68,3 +68,15 @@ export function applyTheme(theme: Theme): void {
 export function persistTheme(theme: Theme): void {
 	StorageUtility.setItem(StorageKeys.THEME, theme);
 }
+
+export function hasCompletedPersonalization(): boolean {
+	return (
+		StorageUtility.getItem<boolean>(
+			StorageKeys.HAS_COMPLETED_PERSONALIZATION,
+		) === true
+	);
+}
+
+export function markPersonalizationComplete(): void {
+	StorageUtility.setItem(StorageKeys.HAS_COMPLETED_PERSONALIZATION, true);
+}
