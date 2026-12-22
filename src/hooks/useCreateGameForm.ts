@@ -36,6 +36,7 @@ export function useCreateGameForm(initialCategoryValue?: string | null) {
 	const [error, setError] = useState<string | null>(null);
 
 	const buttonDisabled =
+		player.pseudo.trim() === "" ||
 		gameFormSettings.name === "" ||
 		gameFormSettings.password === "" ||
 		gameFormSettings.category === null ||

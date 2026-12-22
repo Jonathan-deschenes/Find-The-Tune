@@ -27,6 +27,7 @@ export default function OTPCodeContent({ onSubmit }: ModalContentProps) {
 		handleCodeSearch,
 		joinSelectedLobby,
 		canJoin,
+		hasPseudo,
 	} = useJoinGameForm();
 
 	const [digits, setDigits] = useState<string[]>(() => [...EMPTY_DIGITS]);
@@ -105,16 +106,14 @@ export default function OTPCodeContent({ onSubmit }: ModalContentProps) {
 
 	return (
 		<div className='flex flex-1 flex-col gap-4'>
-			{player.pseudo === "" && (
-				<TextField
-					id='otp-player-name'
-					label='Pseudo'
-					placeholder='Ton pseudo'
-					value={player.pseudo}
-					onChange={handlePseudoName}
-					autoComplete='off'
-				/>
-			)}
+			<TextField
+				id='otp-player-name'
+				label='Pseudo'
+				placeholder='Ton pseudo'
+				value={player.pseudo}
+				onChange={handlePseudoName}
+				autoComplete='off'
+			/>
 
 			<div className='flex justify-center gap-2'>
 				{digits.map((digit, index) => (
@@ -174,7 +173,10 @@ export default function OTPCodeContent({ onSubmit }: ModalContentProps) {
 				disabled={
 					selectedLobbyRow
 						? !canJoin
-						: !isComplete || isSearchingCode || isSubmitting
+						: !isComplete ||
+							!hasPseudo ||
+							isSearchingCode ||
+							isSubmitting
 				}
 				className='mt-1 w-full'
 			>

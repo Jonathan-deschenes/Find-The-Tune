@@ -36,16 +36,14 @@ export default function SearchLobbyContent({ onSubmit }: ModalContentProps) {
 
 	return (
 		<div className='flex flex-1 flex-col gap-4'>
-			{player.pseudo === "" && (
-				<TextField
-					id='search-player-name'
-					label='Pseudo'
-					placeholder='Ton pseudo'
-					value={player.pseudo}
-					onChange={handlePseudoName}
-					autoComplete='off'
-				/>
-			)}
+			<TextField
+				id='search-player-name'
+				label='Pseudo'
+				placeholder='Ton pseudo'
+				value={player.pseudo}
+				onChange={handlePseudoName}
+				autoComplete='off'
+			/>
 
 			<PublicLobbyTable
 				lobbies={publicLobbies}

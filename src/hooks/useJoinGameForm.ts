@@ -54,6 +54,10 @@ export function useJoinGameForm() {
 
 	async function joinSelectedLobby() {
 		if (!selectedLobbyRow) return false;
+		if (player.pseudo.trim() === "") {
+			setError("Choisis un pseudo pour rejoindre la partie.");
+			return false;
+		}
 
 		setError(null);
 		setIsSubmitting(true);
@@ -84,9 +88,10 @@ export function useJoinGameForm() {
 		}
 	}
 
-	const canSearchCode = player.pseudo !== "" && code !== "" && !isSearchingCode;
+	const hasPseudo = player.pseudo.trim() !== "";
+	const canSearchCode = hasPseudo && code !== "" && !isSearchingCode;
 	const canJoin =
-		player.pseudo !== "" &&
+		hasPseudo &&
 		password !== "" &&
 		selectedLobbyRow !== null &&
 		!isSubmitting;
@@ -107,5 +112,6 @@ export function useJoinGameForm() {
 		joinSelectedLobby,
 		canSearchCode,
 		canJoin,
+		hasPseudo,
 	};
 }
