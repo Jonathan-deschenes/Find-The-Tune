@@ -12,9 +12,13 @@
 //   * Every playlist's FULL track list is fetched (no random sampling), then
 //     deduped by Spotify track id across all playlists — a track shared between
 //     playlists is resolved once, not once per playlist.
-//   * A local progress file (`scripts/.youtube-cache-progress.json`) records
-//     tracks already processed, so a re-run never re-resolves and --max-tracks
-//     lets you split the work across runs.
+//   * Already-cached tracks are detected by querying `youtube_match_cache`
+//     through youtube-match's cacheOnly path, so a run only resolves what's
+//     genuinely missing. This is the source of truth across machines: CI starts
+//     with no local progress file, yet still skips a fully-warmed cache.
+//   * A local progress file (`scripts/.youtube-cache-progress.json`) additionally
+//     remembers no-match tracks this machine already tried, so a re-run never
+//     re-resolves them and --max-tracks lets you split the work across runs.
 //
 // Usage (from the project root, or `npm run warm-cache -- <flags>`):
 //   node scripts/warm-youtube-cache.mjs --dry-run      # report counts only, no network beyond Spotify
@@ -119,6 +123,47 @@ async function readFunctionError(error) {
 }
 
 const QUOTA_PATTERN = /quota|rate ?limit|RESOURCE_EXHAUSTED|429|403/i;
+
+const CACHE_CHECK_CHUNK_SIZE = 100;
+
+/**
+ * Tracks that already have verified candidate ids in `youtube_match_cache`.
+ *
+ * The cache table is RLS-locked to the service role, so the anon key can't
+ * select from it directly — but youtube-match's `cacheOnly` path can, and it
+ * spends no YouTube quota (just a DB read). This is what keeps CI idempotent:
+ * every checkout has an empty progress file, so without a real cache check the
+ * whole catalog would look pending and be re-resolved on every run.
+ *
+ * Fails loudly rather than treating the cache as empty: a silently bypassed
+ * check would repopulate everything, the exact behaviour this prevents.
+ */
+async function readCachedTrackIds(supabase, trackIds) {
+	const cached = new Set();
+	const batches = chunk(trackIds, CACHE_CHECK_CHUNK_SIZE);
+	for (let i = 0; i < batches.length; i++) {
+		process.stdout.write(
+			`Checking cache ${i + 1}/${batches.length} (${batches[i].length} tracks) … `,
+		);
+		const { data, error } = await supabase.functions.invoke("youtube-match", {
+			body: {
+				cacheOnly: true,
+				tracks: batches[i].map((id) => ({ id })),
+			},
+		});
+		if (error || !data) {
+			console.log("FAILED");
+			throw new Error(
+				`Cache check failed: ${(await readFunctionError(error)) ?? "unknown error"}`,
+			);
+		}
+		for (const [id, ids] of Object.entries(data.matches ?? {})) {
+			if (Array.isArray(ids) && ids.length > 0) cached.add(id);
+		}
+		console.log(`cumulative cached: ${cached.size}`);
+	}
+	return cached;
+}
 
 // ---------------------------------------------------------------------------
 // No-quota resolver: YouTube's public "innertube" search returns the same
@@ -241,10 +286,21 @@ async function main() {
 		);
 	}
 
-	// 2. Dedup vs what's already been searched.
+	// 2. Dedup vs the real DB cache and the local progress file. The DB check is
+	//    the cross-machine source of truth (CI has no progress file); the local
+	//    `done` set additionally suppresses no-match tracks this machine already
+	//    tried, which the cache can't represent (empty rows are pruned).
 	const done = loadDone();
 	const uniqueTracks = [...tracksById.values()];
-	const pending = uniqueTracks.filter((t) => !done.has(t.id));
+	const notDone = uniqueTracks.filter((t) => !done.has(t.id));
+	const cachedIds =
+		notDone.length > 0
+			? await readCachedTrackIds(
+					supabase,
+					notDone.map((t) => t.id),
+				)
+			: new Set();
+	const pending = notDone.filter((t) => !cachedIds.has(t.id));
 
 	// Resolver mode spends only the cheap videos.list verify (~1 unit / 50
 	// candidate ids); --api-search spends the 100-unit search.list per track.

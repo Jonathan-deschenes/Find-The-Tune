@@ -1,37 +1,19 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import PageBackground from "../components/PageBackground";
 import TopBar from "../components/TopBar";
 import Logo from "../components/Logo";
 import HowToPlay from "../components/HowToPlay";
-import { PrimaryButton, SecondaryButton } from "../components/Button";
-import { IconArrowRight, IconPlus } from "../components/icons/FormIcons";
-import { IconMusic } from "../components/icons/GameIcons";
-import PlayModal, { type PlayModalTab } from "../components/PlayModal";
+import { PrimaryButton } from "../components/Button";
+import { IconMusic, IconPlay } from "../components/icons/GameIcons";
 import { musicStyle } from "../constants/createGameOptions";
 import { getCategoryVisual } from "../constants/categoryVisuals";
+import { hasCompletedPersonalization } from "../lib/theme";
+import { useModal } from "../hooks/modalContext";
 
-interface HomeProps {
-	initialTab?: PlayModalTab;
-}
+export default function Home() {
+	const { openModal } = useModal();
 
-export default function Home({ initialTab }: HomeProps) {
-	const navigate = useNavigate();
-	const [tab, setTab] = useState<PlayModalTab>(initialTab ?? "create");
-	const [open, setOpen] = useState(!!initialTab);
-	const [initialCategoryValue, setInitialCategoryValue] = useState<
-		string | null
-	>(null);
-
-	const openModal = (nextTab: PlayModalTab, categoryValue?: string) => {
-		setTab(nextTab);
-		setInitialCategoryValue(categoryValue ?? null);
-		setOpen(true);
-	};
-
-	const closeModal = () => {
-		setOpen(false);
-		if (initialTab) navigate("/", { replace: true });
+	const openPlayFlow = () => {
+		openModal(hasCompletedPersonalization() ? "play" : "personnalization");
 	};
 
 	return (
@@ -59,22 +41,13 @@ export default function Home({ initialTab }: HomeProps) {
 								d'installation, pas de compte : un code suffit.
 							</p>
 
-							<div className='mt-6 flex w-full flex-col gap-3 sm:mt-8 sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start'>
-								<PrimaryButton
-									className='w-full sm:w-auto'
-									onClick={() => openModal("create")}
-								>
-									<IconPlus />
-									Créer une partie
-								</PrimaryButton>
-								<SecondaryButton
-									className='w-full sm:w-auto'
-									onClick={() => openModal("join")}
-								>
-									<IconArrowRight />
-									Rejoindre une partie
-								</SecondaryButton>
-							</div>
+							<PrimaryButton
+								className='w-full sm:w-auto mt-6'
+								onClick={openPlayFlow}
+							>
+								<IconPlay />
+								Commencer
+							</PrimaryButton>
 
 							<p className='mt-4 flex items-center justify-center gap-2 text-[0.78rem] text-ink-soft lg:justify-start'>
 								<span className='flex h-6 w-6 items-center justify-center rounded-full bg-blush text-coral-deep [&_svg]:h-4 [&_svg]:w-4'>
@@ -142,7 +115,7 @@ export default function Home({ initialTab }: HomeProps) {
 									<button
 										key={category.value}
 										type='button'
-										onClick={() => openModal("create", category.value)}
+										onClick={openPlayFlow}
 										aria-label={`Créer une partie ${category.label}`}
 										className='group flex min-h-[6.5rem] flex-col items-start gap-2 rounded-2xl border border-ink/8 bg-surface/70 p-3 text-left shadow-[0_10px_26px_-20px_rgba(43,21,24,0.4)] transition duration-200 hover:-translate-y-1 hover:border-coral/35 hover:bg-surface hover:shadow-[0_16px_32px_-18px_rgba(255,56,51,0.45)]'
 									>
@@ -155,7 +128,7 @@ export default function Home({ initialTab }: HomeProps) {
 											{category.label}
 										</span>
 										<span className='mt-auto text-[0.68rem] font-semibold text-coral-deep transition-opacity sm:opacity-0 sm:group-hover:opacity-100'>
-											Créer une partie →
+											Commencer →
 										</span>
 									</button>
 								);
@@ -188,14 +161,6 @@ export default function Home({ initialTab }: HomeProps) {
 					<span>Fait pour les soirées entre amis.</span>
 				</footer>
 			</div>
-
-			<PlayModal
-				open={open}
-				tab={tab}
-				onTabChange={setTab}
-				onClose={closeModal}
-				initialCategoryValue={initialCategoryValue}
-			/>
 		</PageBackground>
 	);
 }

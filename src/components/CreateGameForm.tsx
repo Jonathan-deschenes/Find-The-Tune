@@ -13,9 +13,10 @@ import {
 } from "../constants/createGameOptions";
 import { useCreateGameForm } from "../hooks/useCreateGameForm";
 import { filterGameModesForCategory } from "../util";
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, type FormEvent } from "react";
+import type { ModalContentProps } from "../constants/modals";
 
-interface CreateGameFormProps {
+interface CreateGameFormProps extends ModalContentProps {
 	initialCategoryValue?: string | null;
 }
 
@@ -38,6 +39,7 @@ function SectionTitle({
 
 export default function CreateGameForm({
 	initialCategoryValue = null,
+	onSubmit,
 }: CreateGameFormProps) {
 	const {
 		gameFormSettings,
@@ -49,6 +51,11 @@ export default function CreateGameForm({
 		buttonDisabled,
 		handleSubmit,
 	} = useCreateGameForm(initialCategoryValue);
+
+	async function handleFormSubmit(event: FormEvent<HTMLFormElement>) {
+		const created = await handleSubmit(event);
+		if (created) onSubmit?.();
+	}
 
 	// Memoized so the effect below doesn't re-run on every render.
 	const filteredGameMode = useMemo(
@@ -72,7 +79,7 @@ export default function CreateGameForm({
 	return (
 		<form
 			className='flex flex-col gap-5 sm:gap-6'
-			onSubmit={(event) => handleSubmit(event)}
+			onSubmit={handleFormSubmit}
 		>
 			<section className='flex flex-col gap-3.5'>
 				<SectionTitle

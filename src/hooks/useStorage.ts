@@ -1,6 +1,8 @@
 const StorageKeys = {
 	USER_NAME: "USER_NAME",
 	YOUTUBE_VOLUME: "YOUTUBE_VOLUME",
+	THEME: "THEME",
+	HAS_COMPLETED_PERSONALIZATION: "HAS_COMPLETED_PERSONALIZATION",
 } as const;
 
 export type StorageKeysType = (typeof StorageKeys)[keyof typeof StorageKeys];
@@ -32,7 +34,6 @@ class StorageUtility {
 			/* localStorage unavailable */
 		}
 	}
-
 }
 
 export { StorageUtility, StorageKeys };
